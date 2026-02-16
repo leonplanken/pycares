@@ -89,13 +89,13 @@ class cares_build_ext(build_ext):
         print("Building c-ares...")
         build_args = ['--build', '.', '--config', 'Release']
 
-        # Use parallel build if available
-        if sys.platform != 'win32':
-            try:
-                import multiprocessing
-                build_args.extend(['--parallel', str(multiprocessing.cpu_count())])
-            except (ImportError, NotImplementedError):
-                pass
+#        # Use parallel build if available
+#        if sys.platform != 'win32':
+#            try:
+#                import multiprocessing
+#                build_args.extend(['--parallel', str(multiprocessing.cpu_count())])
+#            except (ImportError, NotImplementedError):
+#                pass
 
         subprocess.check_call([cmake_cmd] + build_args, cwd=build_temp)
 
